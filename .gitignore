@@ -1,0 +1,47 @@
+# CYD Server Dashboard — .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.env
+venv/
+.venv/
+env/
+
+# PlatformIO (ESP32 firmware)
+.pio/
+build/
+
+# Arduino IDE
+*.ino.bin
+*.ino.elf
+*.ino.map
+*.ino.hex
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Compiled objects
+*.o
+*.obj
+*.elf
+*.a
+*.so

@@ -1,0 +1,62 @@
+# Example: How to integrate your containers with the status system
+# Mount the status directory and write health updates
+
+version: '3.8'
+
+services:
+  # Your application container with status reporting
+  my-app:
+    image: your-app:latest
+    volumes:
+      # Mount status directory to write health updates
+      - /opt/data/cyd-server-dashboard/status:/status
+    environment:
+      - STATUS_DIR=/status
+    # Your app can now write to /status/my-app.txt
+    # and it will appear on the CYD display!
+    
+  # Example: nginx with health status
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - /opt/data/cyd-server-dashboard/status:/status
+    command: >
+      sh -c "
+        while true; do
+          echo 'nginx: OK - Serving requests' > /status/nginx.txt
+          sleep 60
+        done
+      "
+    
+  # Example: database with health check
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=example
+    volumes:
+      - /opt/data/cyd-server-dashboard/status:/status
+    command: >
+      sh -c "
+        /docker-entrypoint.sh postgres &
+        while true; do
+          if pg_isready -U postgres; then
+            echo 'postgres: OK - Accepting connections' > /status/postgres.txt
+          else
+            echo 'postgres: WARNING - Not ready' > /status/postgres.txt
+          fi
+          sleep 60
+        done
+      "
+
+  # The CYD Dashboard API (optional - can run separately)
+  cyd-api:
+    image: cyd-dashboard-api:latest
+    build:
+      context: ./server
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/data/cyd-server-dashboard/config:/opt/config
+      - /opt/data/cyd-server-dashboard/status:/opt/status
+      - /opt/data/cyd-server-dashboard/server/scripts:/opt/scripts
+    ports:
+      - "5000:5000"

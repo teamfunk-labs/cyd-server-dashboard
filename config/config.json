@@ -1,0 +1,48 @@
+{
+  "refresh_interval": 5000,
+  "server_url": "http://192.168.1.100:5000",
+  "wifi": {
+    "ssid": "YOUR_WIFI_SSID",
+    "password": "YOUR_WIFI_PASSWORD"
+  },
+  "buttons": [
+    {
+      "id": 1,
+      "text": "Restart Docker",
+      "script": "restart-docker.sh",
+      "color": "#FF5722",
+      "confirm": true
+    },
+    {
+      "id": 2,
+      "text": "Clear Cache",
+      "script": "clear-cache.sh",
+      "color": "#4CAF50",
+      "confirm": false
+    },
+    {
+      "id": 3,
+      "text": "Run Backup",
+      "script": "backup.sh",
+      "color": "#2196F3",
+      "confirm": true
+    },
+    {
+      "id": 4,
+      "text": "Show Logs",
+      "script": "show-logs.sh",
+      "color": "#9C27B0",
+      "confirm": false
+    }
+  ],
+  "display": {
+    "rotation": 1,
+    "brightness": 255,
+    "touch_calibration": {
+      "min_x": 200,
+      "max_x": 3700,
+      "min_y": 200,
+      "max_y": 3700
+    }
+  }
+}

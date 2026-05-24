@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  cyd-dashboard-api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: cyd-dashboard-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config:/opt/config
+      - ./status:/opt/status
+      - ./server/scripts:/opt/scripts
+    environment:
+      - CONFIG_DIR=/opt/config
+      - STATUS_DIR=/opt/status
+      - SCRIPTS_DIR=/opt/scripts
+    networks:
+      - cyd-network
+
+networks:
+  cyd-network:
+    driver: bridge
